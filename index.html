@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미국사 읽기 지도</title>
+<script>(function(){var q=new URLSearchParams(location.search).get("theme"),s=null;try{s=localStorage.getItem("usm-theme")}catch(e){}s=q||s;if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s)})()</script>
 <meta name="description" content="1763년부터 1945년까지 미국사를 다룬 책과 문서, 소설, 영화 435종의 읽을 곳을 한 연표에 놓은 읽기 지도. 한국어와 영어. 435 books, documents, novels and films on American history, 1763–1945, on one timeline. In Korean and English.">
 <link rel="canonical" href="https://bowonkwon.github.io/American-History-Reading-Map/">
 <meta property="og:type" content="website">
@@ -75,13 +76,14 @@ dt{font-weight:600}dd{margin:0}
 #sheet p{margin:6px 0 0;max-width:80ch}
 footer{margin-top:28px;padding-bottom:48px;font-size:14px;color:var(--mute)}footer p{margin:0 0 8px;max-width:80ch}
 .site{max-width:1240px;margin:-32px auto 0;padding:0 max(2vw,16px) 40px;font-size:14px;color:var(--mute)}.site a{color:inherit}
-.right{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.hub{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap}.hub:hover{background:var(--buffink);color:var(--buff)}html[lang=ko] .hub.en,html[lang=en] .hub.ko{display:none}
+.right{--edge:color-mix(in srgb,currentColor 45%,transparent);display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.hub{display:inline-flex;align-items:center;gap:.42rem;height:30px;padding:0 .8rem;border:1px solid var(--edge);border-radius:999px;color:inherit;font-size:.84rem;font-weight:600;white-space:nowrap;text-decoration:none}.hub::before{content:"";width:.72em;height:.72em;flex:none;background:linear-gradient(currentColor,currentColor) 0 0/42% 42% no-repeat,linear-gradient(currentColor,currentColor) 100% 0/42% 42% no-repeat,linear-gradient(currentColor,currentColor) 0 100%/42% 42% no-repeat,linear-gradient(currentColor,currentColor) 100% 100%/42% 42% no-repeat}html[lang=ko] .hub.en,html[lang=en] .hub.ko{display:none}.right .theme{font:inherit;box-sizing:border-box;width:30px;height:30px;min-width:0;min-height:0;padding:0;font-size:.9rem;line-height:1;border:1px solid var(--edge);border-radius:999px;background:transparent;color:inherit;cursor:pointer}.right .seg button{font:inherit;box-sizing:border-box;height:30px;min-height:0;padding:0 .7rem;border:1px solid var(--edge);border-radius:999px;background:transparent;color:inherit;font-size:.88rem;white-space:nowrap;cursor:pointer}.right .seg button[aria-pressed=true]{display:none}.hub:hover,.right .theme:hover,.right .seg button:hover{border-color:currentColor}
 </style>
 </head>
 <body>
 <header><div class="in"><div class="top"><h1 id="h1">미국사 읽기 지도</h1>
-<div class="right"><a class="hub ko" href="https://bowonkwon.github.io/">공개 자료 허브</a><a class="hub en" href="https://bowonkwon.github.io/en/">All public materials</a><div class="seg" role="group" aria-label="언어 / Language"><button id="ko" lang="ko">한국어</button><button id="en" lang="en">English</button></div></div></div>
+<div class="right"><a class="hub ko" href="https://bowonkwon.github.io/">공개 자료 허브</a><a class="hub en" href="https://bowonkwon.github.io/en/">All public materials</a><button type="button" id="theme" class="theme" aria-label="밝게·어둡게 / Light or dark" title="밝게·어둡게 · Light or dark">◑</button><div class="seg" role="group" aria-label="언어 / Language"><button id="ko" lang="ko">한국어</button><button id="en" lang="en">English</button></div></div></div>
 <p id="intro"></p></div></header>
+<script>(function(){var r=document.documentElement,b=document.getElementById("theme");if(!b)return;var c=r.getAttribute("data-theme")||"";function show(){b.textContent=c==="dark"?"\u263e":c==="light"?"\u2600":"\u25d1"}show();b.addEventListener("click",function(){c=c===""?"light":c==="light"?"dark":"";if(c)r.setAttribute("data-theme",c);else r.removeAttribute("data-theme");try{if(c)localStorage.setItem("usm-theme",c);else localStorage.removeItem("usm-theme")}catch(e){}show()})})()</script>
 <main>
 <nav class="eras" id="eras"></nav>
 <ul class="efind" id="efind"></ul>
